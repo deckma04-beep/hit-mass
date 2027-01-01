@@ -1,6 +1,6 @@
 # Hit-Maß
 
-Musikquiz mit 1229 Karten: QR-Code scannen, Song auf Spotify hören, Jahr raten, Karte antippen und umdrehen.
+Musikquiz mit 1444 Karten: QR-Code scannen, Song auf Spotify hören, Jahr raten, Karte antippen und umdrehen.
 
 Spielen: https://deckma04-beep.github.io/hit-mass/
 
