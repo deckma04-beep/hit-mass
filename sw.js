@@ -1,4 +1,4 @@
-const C='hitmass-2ac07a65',F=['./','index.html','manifest.webmanifest','kassette-180.png','kassette-192.png','kassette-512.png','kassette-maske-512.png'];
+const C='hitmass-56c6f988',F=['./','index.html','manifest.webmanifest','kassette-180.png','kassette-192.png','kassette-512.png','kassette-maske-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hitmass-')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;

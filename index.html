@@ -57,11 +57,14 @@ summary{min-height:48px;display:flex;align-items:center;margin-top:10px;cursor:p
 .done{width:100%;height:58px;margin-top:18px;border-radius:var(--r);background:var(--bg);color:var(--ink);font-size:19px;font-weight:800}
 [data-v=farbe] .done{background:var(--ink);color:#fff}
 #vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vw{padding:12px;border-radius:var(--r);background:var(--off);display:flex;flex-direction:column;gap:10px;align-items:center}.vw svg{width:100%;height:auto;display:block}
-ol{margin:0;padding-left:22px;font-weight:500}li+li{margin-top:6px}
+#dr h2{outline:0}#dr p{font-weight:500}#dr p.kern{font-weight:600}#dr table+p{margin-top:10px}#dr p+table{margin-top:10px}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 0;border-bottom:2px solid var(--off);text-align:left;font-weight:500}td{text-align:right;font-weight:800;white-space:nowrap}
+@media(max-width:359px){header{gap:6px}h1{font-size:22px}.k{padding:0 11px}.z{width:44px;padding:0}}
+ol,ul{margin:0;padding-left:22px;font-weight:500}li+li{margin-top:6px}
 @media(max-height:620px){#tape{height:60px}#tape svg{width:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><h1>Hit-Maß</h1><button class="k" id="bg">Genres</button><button class="k z" id="bs" aria-label="Einstellungen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></header>
+<header><h1>Hit-Maß</h1><button class="k" id="bg">Genres</button><button class="k z" id="br" aria-label="Spielregeln"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.500a4 4 0 1 1 5.800 3.600c-1.200.6-1.800 1.300-1.800 2.700M12 19.500v.01"/></svg></button><button class="k z" id="bs" aria-label="Einstellungen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></header>
 <div id="info"><span id="g2"></span><span id="n2"></span></div>
 <button id="card" aria-label="Karte auflösen">
 <span id="lab"><span id="v"><span id="q"></span><span id="w">Wann war das?</span><span id="c1"></span></span>
@@ -77,12 +80,34 @@ ol{margin:0;padding-left:22px;font-weight:500}li+li{margin-top:6px}
 <button class="vw" role="radio" data-w="farbe"><svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#ffc21a" d="M0 0h40v90H0z"/><path fill="#ff8ad4" d="M40 0h40v90H40z"/><path fill="#5fe0b0" d="M80 0h40v90H80z"/><text x="60" y="65" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="56" fill="#141414">98</text></svg>Farbwechsel</button></div>
 <h3>Spiel</h3><button class="row" id="mix">Neu mischen und von vorn beginnen</button>
 <div id="inst" hidden><h3>Als App installieren</h3><p id="it"></p><button class="row" id="ib" hidden>Jetzt installieren</button></div>
-<h3>So spielt ihr</h3><ol>
-<li>Jeder zeichnet einen Zeitstrahl auf seinen Zettel und trägt ein Startjahr ein, z. B. 1980.</li>
-<li>Einer scannt den QR-Code mit einem zweiten Handy und hält das Display verdeckt, denn Spotify zeigt den Titel an.</li>
-<li>Nach etwa 30 Sekunden stoppen. Alle notieren, zwischen welche Jahre der Song gehört.</li>
-<li>Auf „Auflösen“ tippen. Wer richtig liegt, trägt das Jahr in seinen Zeitstrahl ein. Wer falsch liegt, streicht den Song.</li>
-<li>Wer zuerst zehn Songs richtig einsortiert hat, gewinnt.</li></ol>
+<h3>Hilfe</h3><button class="row" id="zr">Spielregeln lesen</button>
+<button class="done" data-close>Fertig</button></dialog>
+<dialog id="dr" aria-labelledby="drt"><h2 id="drt" tabindex="-1" autofocus>Spielregeln</h2>
+<p class="kern">Wer zuerst 10 Songs in seiner Zeitreihe hat, beendet das Spiel. Es gewinnt, wer dann die meisten Punkte hat.</p>
+<h3>Vorbereitung</h3><ol>
+<li>Jeder nimmt Zettel und Stift. Mit gedruckten Karten legt ihr die Zeitreihe einfach auf den Tisch.</li>
+<li>Löst für jeden eine Karte auf. Das Jahr ist sein Startjahr. Es zählt als erster der 10 Songs, bringt aber keine Punkte.</li>
+<li>Bestimmt, wer den Code scannt. Er hält sein Display verdeckt, denn Spotify zeigt den Titel an.</li></ol>
+<h3>Wenn du dran bist</h3><ol>
+<li>Hör dir den Song etwa 40 Sekunden an.</li>
+<li>Sag, wo er in deine Zeitreihe gehört: davor, dazwischen oder danach.</li>
+<li>Für Extrapunkte darfst du Titel, Interpret und genaues Jahr tippen.</li>
+<li>Tippt auf „Auflösen“. Liegst du richtig, kommt das Jahr in deine Zeitreihe. Liegst du falsch, fällt der Song weg.</li></ol>
+<h3>Punkte</h3><table>
+<tr><th scope="row">Richtig einsortiert</th><td>2</td></tr><tr><th scope="row">Titel richtig</th><td>+1</td></tr><tr><th scope="row">Interpret richtig</th><td>+1</td></tr><tr><th scope="row">Jahr genau richtig</th><td>+2</td></tr><tr><th scope="row">Als Erster 10 Songs</th><td>+3</td></tr></table>
+<p>Titel und Interpret zählen auch, wenn der Song falsch einsortiert ist.</p>
+<h3>Einspruch</h3>
+<p>Liegt der Song deiner Meinung nach falsch, ruf vor dem Auflösen „Einspruch!“ und nenne die richtige Stelle. Nur der Schnellste darf.</p>
+<table><tr><th scope="row">Einspruch stimmt</th><td>+2</td></tr><tr><th scope="row">Einspruch stimmt nicht</th><td>−1</td></tr></table>
+<p>Den Song bekommst du dabei nicht in deine Zeitreihe.</p>
+<h3>Spielende</h3><ul>
+<li>Hat jemand 10 Songs, spielt ihr die Runde noch fertig. So war jeder gleich oft dran.</li>
+<li>Bei Gleichstand entscheidet ein Stechsong: Wer näher am Jahr liegt, gewinnt.</li></ul>
+<h3>Im Zweifel</h3><ul>
+<li>Es gilt immer das Jahr auf der Karte.</li>
+<li>Steht das Jahr schon in deiner Zeitreihe, sind beide Seiten richtig.</li>
+<li>Beim Titel reicht es, wenn klar ist, welcher Song gemeint ist.</li>
+<li>Für eine kürzere Partie spielt ihr bis 7 Songs. Ab 6 Leuten bildet ihr Zweierteams.</li></ul>
 <button class="done" data-close>Fertig</button></dialog>
 <script>
 {
@@ -139,7 +164,8 @@ const wahl=()=>{for(const b of document.querySelectorAll('.vw'))b.setAttribute('
 $('bs').onclick=()=>{wahl();$('ds').showModal()};
 $('vs').onclick=e=>{const b=e.target.closest('.vw');if(b){ansicht=b.dataset.w;put(KV,ansicht);wahl();show(auf)}};
 $('mix').onclick=()=>{mix();$('ds').close()};
-for(const d of[$('dg'),$('ds')])d.addEventListener('click',e=>{if(e.target==d||e.target.closest('[data-close]'))d.close()});
+const regeln=()=>{$('dr').showModal();$('dr').scrollTop=0};$('br').onclick=regeln;$('zr').onclick=()=>{$('ds').close();regeln()};
+for(const d of[$('dg'),$('ds'),$('dr')])d.addEventListener('click',e=>{if(e.target==d||e.target.closest('[data-close]'))d.close()});
 s.d.length?show():mix();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
